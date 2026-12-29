@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E1014">
+<title>Nosso Baú</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z' fill='%233DDC84'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--texto:#F3F5F7;--suave:#97A0AE;--fundo:#0E1014;--papel:#15181E;--alto:#1E2229;--linha:#262B34;--linha2:#3A424F;--verde:#3DDC84;--perigo:#FF7B86;--r:12px;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.45 "Public Sans",system-ui,sans-serif;min-height:100dvh}
+h1,h2{font-weight:700;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:#3DDC8455}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.btn{border:1px solid var(--linha);background:var(--papel);border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--linha2);background:var(--alto)}
+.btn.forte{background:var(--verde);border-color:var(--verde);color:#06210F}
+.btn.forte:hover{background:#62E69D;border-color:#62E69D}
+.btn.perigo{color:#fff;background:#C9353B;border-color:#C9353B}
+.btn:disabled{opacity:.55;cursor:default}
+.icone{width:44px;height:44px;padding:0;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--suave)}
+.icone:hover{background:var(--alto);color:var(--texto)}
+svg{display:block;flex:none}
+input[type=text],input[type=email],input[type=password],input[type=search],select{width:100%;min-height:44px;border:1px solid var(--linha);border-radius:10px;background:var(--papel);padding:0 14px;font-size:16px}
+input::placeholder{color:var(--suave);opacity:1}
+input:hover,select:hover{border-color:var(--linha2)}
+label{display:block;font-weight:600;margin-bottom:6px}
+.campo{margin-bottom:16px}
+.erro{color:var(--perigo);font-weight:600;margin:0 0 14px}
+.ok{color:var(--verde);font-weight:600;margin:0 0 14px}
+.selo{width:32px;height:32px;border-radius:9px;background:var(--alto);color:var(--verde);display:grid;place-items:center;flex:none}
+/* entrada */
+#entrada{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.pasta-login{width:min(380px,100%);background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:26px}
+.pasta-login h1{font-size:24px;margin:16px 0 22px}
+.pasta-login .btn{width:100%}
+.pasta-login input{background:var(--fundo)}
+.link{border:0;background:none;padding:12px 0 0;min-height:44px;width:100%;color:var(--suave);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--texto)}
+/* topo */
+header{background:var(--fundo);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5}
+.barra{max-width:910px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.marca{font-size:16px;font-weight:700;border:0;background:none;padding:6px 0;min-height:44px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.busca{flex:1;max-width:340px;margin-left:auto}
+main{max-width:910px;margin:auto;padding:22px 20px 140px}
+.trilha{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 2px -8px;min-height:44px;color:var(--suave)}
+.trilha button{border:0;background:none;padding:8px;border-radius:8px;font-weight:500;color:var(--suave);min-height:44px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilha button:hover{color:var(--texto);background:var(--alto)}
+.cabeca{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:26px}
+.cabeca h1{font-size:24px;margin-right:auto;overflow-wrap:anywhere;min-width:0}
+.acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* pastas e arquivos */
+.sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600;margin-bottom:12px}
+.sec:has(+ :empty){display:none}
+#pastas,#arquivos.grade{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#pastas:not(:empty){margin-bottom:30px}
+.pasta,.arq{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);min-width:0;position:relative}
+.pasta:hover,.arq:hover{border-color:var(--linha2);background:#191D24}
+.pasta .abrir{width:100%;height:100%;border:0;background:none;text-align:left;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;align-content:start;border-radius:inherit}
+.quando{justify-self:end;font-size:12px;color:var(--suave)}
+.pasta .n{grid-column:1/-1;font-weight:600;overflow-wrap:anywhere;align-self:start;min-height:22px}
+.pasta.tem .n{padding-right:34px}
+.pasta>.icone{position:absolute;right:4px;bottom:5px}
+.arq{overflow:hidden;display:flex;flex-direction:column}
+.arq .abrir{border:0;background:var(--alto);padding:0;aspect-ratio:16/10;position:relative;display:grid;place-items:center;width:100%;overflow:hidden;color:var(--suave)}
+.arq .abrir:focus-visible{outline-offset:-3px}
+.arq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:8px;bottom:8px;background:#0E1014e0;color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;display:flex;gap:6px;align-items:center}
+.tag svg{color:var(--verde)}
+.pe{display:flex;align-items:center;padding:8px 4px 8px 14px;gap:2px}
+.info{flex:1;min-width:0}
+.nome{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:13px;color:var(--suave)}
+#arquivos.lista{display:grid;gap:8px}
+.lista .arq{flex-direction:row;align-items:center}
+.lista .arq .abrir{width:84px;height:62px;aspect-ratio:auto;flex:none}
+.lista .tag{left:4px;bottom:4px;padding:3px 5px}.lista .tag span{display:none}
+.lista .pe{flex:1;min-width:0}
+.vazio{text-align:center;padding:56px 20px;border:1px dashed var(--linha2);border-radius:16px}
+.vazio h2{font-size:18px;margin-bottom:6px}.vazio p{margin:0 auto 18px;color:var(--suave);max-width:42ch}
+.mais{display:flex;justify-content:center;margin-top:22px}
+.osso{height:180px;border-radius:var(--r);background:var(--papel);animation:p 1.2s ease-in-out infinite alternate}@keyframes p{to{opacity:.45}}
+/* menu */
+#menu{position:fixed;inset:auto;margin:0;border:1px solid var(--linha2);border-radius:12px;padding:6px;background:var(--alto);color:inherit;box-shadow:0 12px 32px #000a;min-width:180px}
+#menu button{display:block;width:100%;border:0;background:none;text-align:left;min-height:44px;padding:0 12px;border-radius:8px;font-weight:500}
+#menu button:hover{background:#2A303A}#menu .perigoso{color:var(--perigo)}
+/* janelas */
+dialog{border:1px solid var(--linha);border-radius:16px;padding:22px;width:min(420px,calc(100vw - 32px));color:inherit;background:var(--papel)}
+dialog::backdrop{background:#000000b3}
+dialog input[type=text],dialog select{background:var(--fundo)}
+dialog h2{font-size:18px;margin-bottom:14px;overflow-wrap:anywhere}
+dialog p{margin:0 0 18px;overflow-wrap:anywhere}
+.fim{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
+#visor{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#08090C;padding:0}
+#visor[open]{display:flex;flex-direction:column}
+#visor .topo{display:flex;align-items:center;gap:8px;padding:10px 14px}
+#visor .nome{flex:1}
+#palco{flex:1;min-height:0;display:grid;place-items:center;padding:0 8px 16px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#palco img,#palco video{max-width:100%;max-height:100%;min-height:0;object-fit:contain;grid-area:1/1}
+/* envios */
+#fila{position:fixed;right:20px;bottom:20px;width:min(370px,calc(100vw - 32px));background:var(--papel);border:1px solid var(--linha2);border-radius:14px;box-shadow:0 14px 40px #000a;z-index:20;overflow:hidden}
+#fila .t{display:flex;align-items:center;padding:4px 4px 4px 16px;border-bottom:1px solid var(--linha);font-weight:600;min-height:53px}
+#fila .t span{flex:1}
+#fila ul{list-style:none;margin:0;padding:4px 16px 12px;max-height:240px;overflow:auto}
+#fila li{padding:10px 0 2px}
+#fila .l{display:flex;gap:10px;align-items:center}
+#fila .l .nome{flex:1;font-weight:500}
+#fila progress{width:100%;height:5px;appearance:none;border:0;display:block;margin-top:6px;background:var(--linha);border-radius:9px}
+#fila progress::-webkit-progress-bar{background:var(--linha);border-radius:9px}#fila progress::-webkit-progress-value{background:var(--verde);border-radius:9px}#fila progress::-moz-progress-bar{background:var(--verde);border-radius:9px}
+#fila .falha{color:var(--perigo);font-size:13px}
+#aviso{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--alto);color:var(--texto);border:1px solid var(--linha2);border-radius:10px;padding:12px 16px;font-weight:600;max-width:calc(100vw - 32px);width:max-content;z-index:30;margin:0;inset-inline-end:auto}
+#solte{position:fixed;inset:12px;border:2px dashed var(--verde);border-radius:18px;background:#0E1014ea;z-index:40;display:grid;place-items:center;pointer-events:none;font-size:22px;font-weight:700}
+@media(max-width:760px){#pastas,#arquivos.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:640px){
+ .barra{flex-wrap:wrap;gap:0 8px;padding:6px 16px 12px}.busca{order:3;flex-basis:100%;max-width:none}#conta{margin-left:auto;margin-right:-10px}
+ main{padding:16px 16px 160px}.cabeca h1{flex-basis:100%}.acoes{width:100%}.acoes .forte{flex:1}
+ .pasta .abrir{padding:14px}.grade .pe{padding-left:12px}.grade .meta{font-size:12px;letter-spacing:-.01em}
+ #fila{right:16px;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section id="entrada" hidden>
+  <div class="pasta-login"><div>
+    <div class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></div>
+    <h1>Nosso Baú</h1>
+    <p id="msgEntrada" role="alert" hidden></p>
+    <form id="fLogin">
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn forte">Entrar</button>
+      <button type="button" class="link" id="esqueci">Esqueci minha senha</button>
+    </form>
+    <form id="fSenha" hidden>
+      <div class="campo"><label for="nova">Nova senha</label><input id="nova" type="password" autocomplete="new-password" minlength="8" required aria-describedby="dica"><div class="meta" id="dica">Pelo menos 8 caracteres.</div></div>
+      <button class="btn forte">Salvar senha</button>
+    </form>
+    <button class="btn" id="sairBloq" hidden>Sair</button>
+  </div></div>
+</section>
+
+<div id="app" hidden>
+  <header><div class="barra">
+    <button class="marca" id="inicio"><span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>Nosso Baú</button>
+    <div class="busca"><input type="search" id="busca" placeholder="Buscar por nome" aria-label="Buscar por nome"></div>
+    <button class="icone" id="conta" aria-label="Sua conta" aria-haspopup="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></button>
+  </div></header>
+  <main>
+    <nav class="trilha" id="trilha" aria-label="Caminho das pastas"></nav>
+    <div class="cabeca"><h1 id="titulo"></h1>
+      <div class="acoes" id="acoes">
+        <button class="icone" id="modo"></button>
+        <button class="btn" id="novaPasta">Nova pasta</button>
+        <button class="btn forte" id="enviar">Enviar arquivos</button>
+        <input type="file" id="arquivo" multiple accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" hidden>
+      </div></div>
+    <h2 class="sec">Pastas</h2><div id="pastas"></div>
+    <h2 class="sec">Arquivos</h2><div id="arquivos" class="grade" aria-live="polite"></div>
+    <div id="estado"></div>
+    <div class="mais"><button class="btn" id="mais" hidden>Mostrar mais</button></div>
+  </main>
+</div>
+
+<div id="menu" popover></div>
+<dialog id="janela"><form method="dialog" id="fJanela"></form></dialog>
+<dialog id="visor" aria-label="Visualização"><div class="topo"><div class="nome" id="vNome"></div><button class="btn" id="vBaixar">Baixar</button><button class="icone" id="vFechar" aria-label="Fechar"><svg width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="palco"></div></dialog>
+<section id="fila" aria-label="Envios" hidden><div class="t"><span id="filaT" role="status"></span><button class="icone" id="filaX" aria-label="Fechar envios"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><ul id="filaL"></ul></section>
+<div id="aviso" role="status" popover="manual"></div>
+<div id="solte" hidden>Solte para enviar</div>
+<script src="config.js"></script><script src="lib.js"></script><script src="app.js"></script>
+</body>
+</html>
