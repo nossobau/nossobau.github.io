@@ -2,180 +2,163 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0E1014">
-<title>Nosso Baú</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z' fill='%233DDC84'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="O que é um baú, para que serve e o que costuma morar lá no fundo.">
+<meta name="theme-color" content="#FF4D8D">
+<title>O que é um baú?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 15a13 10 0 0 1 26 0v12H3z' fill='%23FF7A1A'/%3E%3Cpath d='M3 15h26v3H3z' fill='%235B1FA8'/%3E%3Cpath d='M13 14h6v7h-6z' fill='%23FFD91F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--texto:#F3F5F7;--suave:#97A0AE;--fundo:#0E1014;--papel:#15181E;--alto:#1E2229;--linha:#262B34;--linha2:#3A424F;--verde:#3DDC84;--perigo:#FF7B86;--r:12px;color-scheme:dark}
+:root{--rosa:#FF4D8D;--sol:#FFD91F;--mar:#00C2B2;--laranja:#FF7A1A;--uva:#3B0F73;--uva2:#5B1FA8;--ceu:#BFE9FF;--branco:#fff;color-scheme:light}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.45 "Public Sans",system-ui,sans-serif;min-height:100dvh}
-h1,h2{font-weight:700;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-::selection{background:#3DDC8455}
-:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
-.btn{border:1px solid var(--linha);background:var(--papel);border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{border-color:var(--linha2);background:var(--alto)}
-.btn.forte{background:var(--verde);border-color:var(--verde);color:#06210F}
-.btn.forte:hover{background:#62E69D;border-color:#62E69D}
-.btn.perigo{color:#fff;background:#C9353B;border-color:#C9353B}
-.btn:disabled{opacity:.55;cursor:default}
-.icone{width:44px;height:44px;padding:0;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--suave)}
-.icone:hover{background:var(--alto);color:var(--texto)}
-svg{display:block;flex:none}
-input[type=text],input[type=email],input[type=password],input[type=search],select{width:100%;min-height:44px;border:1px solid var(--linha);border-radius:10px;background:var(--papel);padding:0 14px;font-size:16px}
-input::placeholder{color:var(--suave);opacity:1}
-input:hover,select:hover{border-color:var(--linha2)}
-label{display:block;font-weight:600;margin-bottom:6px}
-.campo{margin-bottom:16px}
-.erro{color:var(--perigo);font-weight:600;margin:0 0 14px}
-.ok{color:var(--verde);font-weight:600;margin:0 0 14px}
-.selo{width:32px;height:32px;border-radius:9px;background:var(--alto);color:var(--verde);display:grid;place-items:center;flex:none}
-/* entrada */
-#entrada{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
-.pasta-login{width:min(380px,100%);background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:26px}
-.pasta-login h1{font-size:24px;margin:16px 0 22px}
-.pasta-login .btn{width:100%}
-.pasta-login input{background:var(--fundo)}
-.link{border:0;background:none;padding:12px 0 0;min-height:44px;width:100%;color:var(--suave);font-weight:500;text-decoration:underline;text-underline-offset:3px}
-.link:hover{color:var(--texto)}
-/* topo */
-header{background:var(--fundo);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5}
-.barra{max-width:910px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
-.marca{font-size:16px;font-weight:700;border:0;background:none;padding:6px 0;min-height:44px;white-space:nowrap;display:flex;align-items:center;gap:10px}
-.busca{flex:1;max-width:340px;margin-left:auto}
-main{max-width:910px;margin:auto;padding:22px 20px 140px}
-.trilha{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 2px -8px;min-height:44px;color:var(--suave)}
-.trilha button{border:0;background:none;padding:8px;border-radius:8px;font-weight:500;color:var(--suave);min-height:44px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trilha button:hover{color:var(--texto);background:var(--alto)}
-.cabeca{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:26px}
-.cabeca h1{font-size:24px;margin-right:auto;overflow-wrap:anywhere;min-width:0}
-.acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-/* pastas e arquivos */
-.sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600;margin-bottom:12px}
-.sec:has(+ :empty){display:none}
-#pastas,#arquivos.grade{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
-#pastas:not(:empty){margin-bottom:30px}
-.pasta,.arq{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);min-width:0;position:relative}
-.pasta:hover,.arq:hover{border-color:var(--linha2);background:#191D24}
-.pasta .abrir{width:100%;height:100%;border:0;background:none;text-align:left;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;align-content:start;border-radius:inherit}
-.quando{justify-self:end;font-size:12px;color:var(--suave)}
-.pasta .n{grid-column:1/-1;font-weight:600;overflow-wrap:anywhere;align-self:start;min-height:22px}
-.pasta.tem .n{padding-right:34px}
-.pasta>.icone{position:absolute;right:4px;bottom:5px}
-.arq{overflow:hidden;display:flex;flex-direction:column}
-.arq .abrir{border:0;background:var(--alto);padding:0;aspect-ratio:16/10;position:relative;display:grid;place-items:center;width:100%;overflow:hidden;color:var(--suave)}
-.arq .abrir:focus-visible{outline-offset:-3px}
-.arq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:8px;bottom:8px;background:#0E1014e0;color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;display:flex;gap:6px;align-items:center}
-.tag svg{color:var(--verde)}
-.pe{display:flex;align-items:center;padding:8px 4px 8px 14px;gap:2px}
-.info{flex:1;min-width:0}
-.nome{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.meta{font-size:13px;color:var(--suave)}
-#arquivos.lista{display:grid;gap:8px}
-.lista .arq{flex-direction:row;align-items:center}
-.lista .arq .abrir{width:84px;height:62px;aspect-ratio:auto;flex:none}
-.lista .tag{left:4px;bottom:4px;padding:3px 5px}.lista .tag span{display:none}
-.lista .pe{flex:1;min-width:0}
-.vazio{text-align:center;padding:56px 20px;border:1px dashed var(--linha2);border-radius:16px}
-.vazio h2{font-size:18px;margin-bottom:6px}.vazio p{margin:0 auto 18px;color:var(--suave);max-width:42ch}
-.mais{display:flex;justify-content:center;margin-top:22px}
-.osso{height:180px;border-radius:var(--r);background:var(--papel);animation:p 1.2s ease-in-out infinite alternate}@keyframes p{to{opacity:.45}}
-/* menu */
-#menu{position:fixed;inset:auto;margin:0;border:1px solid var(--linha2);border-radius:12px;padding:6px;background:var(--alto);color:inherit;box-shadow:0 12px 32px #000a;min-width:180px}
-#menu button{display:block;width:100%;border:0;background:none;text-align:left;min-height:44px;padding:0 12px;border-radius:8px;font-weight:500}
-#menu button:hover{background:#2A303A}#menu .perigoso{color:var(--perigo)}
-/* janelas */
-dialog{border:1px solid var(--linha);border-radius:16px;padding:22px;width:min(420px,calc(100vw - 32px));color:inherit;background:var(--papel)}
-dialog::backdrop{background:#000000b3}
-dialog input[type=text],dialog select{background:var(--fundo)}
-dialog h2{font-size:18px;margin-bottom:14px;overflow-wrap:anywhere}
-dialog p{margin:0 0 18px;overflow-wrap:anywhere}
-.fim{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
-#visor{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#08090C;padding:0}
-#visor[open]{display:flex;flex-direction:column}
-#visor .topo{display:flex;align-items:center;gap:8px;padding:10px 14px}
-#visor .nome{flex:1}
-#palco{flex:1;min-height:0;display:grid;place-items:center;padding:0 8px 16px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
-#palco img,#palco video{max-width:100%;max-height:100%;min-height:0;object-fit:contain;grid-area:1/1}
-/* envios */
-#fila{position:fixed;right:20px;bottom:20px;width:min(370px,calc(100vw - 32px));background:var(--papel);border:1px solid var(--linha2);border-radius:14px;box-shadow:0 14px 40px #000a;z-index:20;overflow:hidden}
-#fila .t{display:flex;align-items:center;padding:4px 4px 4px 16px;border-bottom:1px solid var(--linha);font-weight:600;min-height:53px}
-#fila .t span{flex:1}
-#fila ul{list-style:none;margin:0;padding:4px 16px 12px;max-height:240px;overflow:auto}
-#fila li{padding:10px 0 2px}
-#fila .l{display:flex;gap:10px;align-items:center}
-#fila .l .nome{flex:1;font-weight:500}
-#fila progress{width:100%;height:5px;appearance:none;border:0;display:block;margin-top:6px;background:var(--linha);border-radius:9px}
-#fila progress::-webkit-progress-bar{background:var(--linha);border-radius:9px}#fila progress::-webkit-progress-value{background:var(--verde);border-radius:9px}#fila progress::-moz-progress-bar{background:var(--verde);border-radius:9px}
-#fila .falha{color:var(--perigo);font-size:13px}
-#aviso{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--alto);color:var(--texto);border:1px solid var(--linha2);border-radius:10px;padding:12px 16px;font-weight:600;max-width:calc(100vw - 32px);width:max-content;z-index:30;margin:0;inset-inline-end:auto}
-#solte{position:fixed;inset:12px;border:2px dashed var(--verde);border-radius:18px;background:#0E1014ea;z-index:40;display:grid;place-items:center;pointer-events:none;font-size:22px;font-weight:700}
-@media(max-width:760px){#pastas,#arquivos.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:640px){
- .barra{flex-wrap:wrap;gap:0 8px;padding:6px 16px 12px}.busca{order:3;flex-basis:100%;max-width:none}#conta{margin-left:auto;margin-right:-10px}
- main{padding:16px 16px 160px}.cabeca h1{flex-basis:100%}.acoes{width:100%}.acoes .forte{flex:1}
- .pasta .abrir{padding:14px}.grade .pe{padding-left:12px}.grade .meta{font-size:12px;letter-spacing:-.01em}
- #fila{right:16px;bottom:16px}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--uva);background:var(--rosa);font:500 18px/1.5 Rubik,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.titulo{font-family:"Bowlby One",Rubik,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--uva);outline-offset:4px;border-radius:12px}
+.larg{max-width:1080px;margin:auto;padding:0 24px}
+/* abertura */
+.hero{position:relative;overflow:hidden;padding-top:52px;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;bottom:-70vmax;width:180vmax;height:180vmax;translate:-50% 0;background:repeating-conic-gradient(#FF4D8D 0 10deg,#FF699F 10deg 20deg);border-radius:50%}
+.hero>*{position:relative}
+h1{font-size:clamp(46px,10vw,112px);color:var(--sol);text-shadow:0 5px 0 var(--uva)}
+.hero p{max-width:34em;margin:22px auto 0;font-size:20px}
+.bau{border:0;background:none;padding:0;width:min(520px,92vw);display:block;margin:4px auto 0}
+.bau svg{display:block;width:100%;height:auto;overflow:visible}
+.tampa{transform-box:fill-box;transform-origin:50% 100%;transition:transform .16s ease-in}
+.verso{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .16s ease-in}
+.aberto .tampa{transform:scaleY(0)}
+.aberto .verso{transform:scaleY(1);transition:transform .3s .14s cubic-bezier(.3,1.7,.5,1)}
+.coisa{transform:translateY(150px);transition:transform .16s ease-in;visibility:hidden}
+.aberto .coisa.vez{visibility:visible;transform:none;transition:transform .5s .2s cubic-bezier(.3,1.6,.5,1)}
+.bau:not(.aberto):hover svg{animation:treme .35s linear infinite}
+@keyframes treme{25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
+.chao{background:var(--uva);color:#fff;padding:22px 24px 26px;min-height:104px;display:grid;place-items:center;font-size:20px}
+/* definição */
+.def{background:var(--sol);padding:84px 0}
+.def h2{font-size:clamp(34px,6vw,64px);margin-bottom:22px}
+.def .larg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.def p+p{margin-top:16px}
+.partes{list-style:none;margin:0;padding:0}
+.partes li{display:grid;grid-template-columns:7.2em 1fr;gap:14px;padding:14px 0;border-top:3px solid var(--uva);align-items:baseline}
+.partes li:last-child{border-bottom:3px solid var(--uva)}
+.partes b{font-family:"Bowlby One",sans-serif;font-weight:400}
+/* usos */
+.usos{display:grid;grid-template-columns:repeat(12,1fr);color:var(--uva)}
+.usos>*{padding:44px 32px 48px}
+.usos h2{grid-column:1/-1;background:var(--mar);font-size:clamp(38px,8vw,92px);padding:76px max(24px,calc((100vw - 1032px)/2)) 40px}
+.usos h3{font-size:30px;margin-bottom:12px}
+.u1{grid-column:span 7;background:var(--mar)}.u2{grid-column:span 5;background:var(--laranja)}
+.u3{grid-column:span 5;background:var(--ceu)}.u4{grid-column:span 7;background:#FF9CC2}
+.u1,.u3{padding-left:max(24px,calc((100vw - 1032px)/2))}.u2,.u4{padding-right:max(24px,calc((100vw - 1032px)/2))}
+/* jogo */
+.jogo{background:var(--uva);color:#fff;padding:88px 0;text-align:center}
+.jogo h2{color:var(--sol);font-size:clamp(34px,6vw,64px)}
+.pergunta{font-size:clamp(28px,5vw,46px);margin:34px 0 26px;min-height:1.1em}
+.resp{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.resp button{border:0;border-radius:16px;padding:0 30px;min-height:62px;font:400 21px "Bowlby One",Rubik,sans-serif;color:var(--uva);background:var(--mar)}
+.resp button+button{background:var(--laranja)}
+.resp button:hover{translate:0 -3px}
+.jogo :focus-visible{outline-color:#fff}
+#veredito{min-height:5em;margin:26px auto 0;max-width:30em}
+footer{background:var(--sol);padding:34px 24px;text-align:center}
+@media(max-width:760px){
+ .def .larg{grid-template-columns:1fr;gap:36px}.def{padding:60px 0}
+ .usos>div{grid-column:1/-1;padding:34px 24px 38px}.usos h2{padding:56px 24px 14px}
+ .hero{padding-top:36px}.jogo{padding:64px 0}
+ .partes li{grid-template-columns:6.4em 1fr}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<section id="entrada" hidden>
-  <div class="pasta-login"><div>
-    <div class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></div>
-    <h1>Nosso Baú</h1>
-    <p id="msgEntrada" role="alert" hidden></p>
-    <form id="fLogin">
-      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
-      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
-      <button class="btn forte">Entrar</button>
-      <button type="button" class="link" id="esqueci">Esqueci minha senha</button>
-    </form>
-    <form id="fSenha" hidden>
-      <div class="campo"><label for="nova">Nova senha</label><input id="nova" type="password" autocomplete="new-password" minlength="8" required aria-describedby="dica"><div class="meta" id="dica">Pelo menos 8 caracteres.</div></div>
-      <button class="btn forte">Salvar senha</button>
-    </form>
-    <button class="btn" id="sairBloq" hidden>Sair</button>
-  </div></div>
+<header class="hero">
+  <div class="larg">
+    <h1>O que é um baú?</h1>
+    <p>É uma caixa que se acha importante. E quase sempre tem razão. Clique nele e veja.</p>
+  </div>
+  <button class="bau" id="bau" aria-label="Abrir o baú" aria-describedby="fala">
+    <svg viewBox="0 0 520 400" aria-hidden="true">
+      <g class="verso"><path d="M70 246V150Q70 62 260 62T450 150V246Z" fill="#3B0F73"/><path d="M90 246V156Q90 82 260 82T430 156V246Z" fill="#8B45E0"/><path d="M90 200H430V246H90Z" fill="#5B1FA8"/></g>
+      <g id="coisas">
+        <g class="coisa"><path d="M225 90h52v84l34 22q14 10 6 26-6 12-22 10l-58-8q-12-2-12-16Z" fill="#00C2B2"/><path d="M225 90h52v20h-52ZM225 128h52v14h-52Z" fill="#fff"/></g>
+        <g class="coisa"><circle cx="260" cy="150" r="66" fill="#fff"/><path d="M260 84a66 66 0 0 1 57 33L260 150ZM317 183a66 66 0 0 1-57 33V150ZM203 183a66 66 0 0 1 0-66L260 150Z" fill="#FF7A1A"/><circle cx="260" cy="150" r="12" fill="#3B0F73"/></g>
+        <g class="coisa"><path d="M168 100h184v124H168Z" fill="#fff"/><path d="M182 114h156v80H182Z" fill="#BFE9FF"/><circle cx="306" cy="138" r="13" fill="#FFD91F"/><path d="M182 194l48-46 34 30 26-20 48 36Z" fill="#00C2B2"/></g>
+        <g class="coisa"><circle cx="214" cy="104" r="24" fill="#C65A12"/><circle cx="306" cy="104" r="24" fill="#C65A12"/><circle cx="260" cy="142" r="62" fill="#E8731E"/><ellipse cx="260" cy="162" rx="29" ry="22" fill="#FFD9A8"/><circle cx="238" cy="132" r="7" fill="#3B0F73"/><circle cx="282" cy="132" r="7" fill="#3B0F73"/><path d="M250 152h20l-10 11Z" fill="#3B0F73"/><path d="M212 198h96v40h-96Z" fill="#E8731E"/></g>
+        <g class="coisa"><path d="M160 112h200v112H160Z" fill="#fff"/><path d="M160 112l100 72 100-72" fill="none" stroke="#3B0F73" stroke-width="7" stroke-linejoin="round"/><path d="M260 206c-34-22-22-46-6-42q4 1 6 6 2-5 6-6c16-4 28 20-6 42Z" fill="#FF4D8D"/></g>
+        <g class="coisa"><path d="M250 116h20v110h-20Z" fill="#FFD91F"/><path d="M270 180h34v16h-34ZM270 206h24v16h-24Z" fill="#FFD91F"/><circle cx="260" cy="108" r="30" fill="none" stroke="#FFD91F" stroke-width="18"/></g>
+      </g>
+      <path d="M56 242H464V384Q464 396 452 396H68Q56 396 56 384Z" fill="#FF7A1A"/>
+      <path d="M56 294H464V304H56ZM56 346H464V356H56Z" fill="#D95B05"/>
+      <path d="M104 242H140V396H104ZM380 242H416V396H380Z" fill="#5B1FA8"/>
+      <g fill="#FFD91F"><circle cx="122" cy="268" r="7"/><circle cx="122" cy="325" r="7"/><circle cx="122" cy="376" r="7"/><circle cx="398" cy="268" r="7"/><circle cx="398" cy="325" r="7"/><circle cx="398" cy="376" r="7"/></g>
+      <path d="M46 236H474V258H46Z" fill="#3B0F73"/>
+      <g class="tampa"><path d="M56 240V196Q56 110 260 110T464 196V240Z" fill="#FF7A1A"/><path d="M58 184Q74 138 180 119L340 119Q446 138 462 184V194H58Z" fill="#FF9442"/><path d="M104 240V146Q122 135 140 129V240ZM380 240V129Q398 135 416 146V240Z" fill="#5B1FA8"/><g fill="#FFD91F"><circle cx="122" cy="166" r="7"/><circle cx="122" cy="214" r="7"/><circle cx="398" cy="166" r="7"/><circle cx="398" cy="214" r="7"/></g><path d="M46 224H474V242H46Z" fill="#3B0F73"/></g>
+      <path d="M230 232H290V290Q290 304 276 304H244Q230 304 230 290Z" fill="#FFD91F"/><path d="M260 254a11 11 0 0 1 6 20l4 16H250l4-16a11 11 0 0 1 6-20Z" fill="#3B0F73"/>
+    </svg>
+  </button>
+</header>
+<div class="chao"><p id="fala" role="status">O baú está fechado. Ele está doido para contar.</p></div>
+
+<section class="def"><div class="larg">
+  <div>
+    <h2>Uma caixa com tampa e com história</h2>
+    <p>Baú é uma caixa grande, com tampa presa por dobradiças, feita para guardar e carregar coisas. Tem de madeira, de couro, de metal e de plástico.</p>
+    <p>Muito antes da mala de rodinhas, era ele que viajava com as pessoas. Depois se aposentou, foi morar no pé da cama e nunca mais jogou nada fora.</p>
+  </div>
+  <ul class="partes">
+    <li><b>Tampa</b><span>A clássica é curva. Assim a água escorre e ninguém apoia o café em cima.</span></li>
+    <li><b>Dobradiça</b><span>Faz a tampa abrir. E faz o rangido, que é metade da graça.</span></li>
+    <li><b>Fecho</b><span>Mantém os curiosos do lado de fora. Os irmãos, nem sempre.</span></li>
+    <li><b>Alças</b><span>Uma de cada lado, porque baú cheio pede duas pessoas.</span></li>
+    <li><b>Fundo</b><span>Onde está exatamente aquilo que você procura.</span></li>
+  </ul>
+</div></section>
+
+<section class="usos">
+  <h2>Para que serve?</h2>
+  <div class="u1"><h3>Guardar o que não cabe</h3><p>Cobertor no verão, enfeite de Natal em julho, brinquedo na hora da visita. O baú engole tudo e fecha com cara de sala arrumada.</p></div>
+  <div class="u2"><h3>Levar de um lado para o outro</h3><p>O baú ainda viaja. Está na moto que traz a pizza e no caminhão que faz a sua mudança.</p></div>
+  <div class="u3"><h3>Virar móvel</h3><p>Feche a tampa e ele é banco. Ponha um vaso e ele é mesa. Só não esqueça o que ficou dentro.</p></div>
+  <div class="u4"><h3>Guardar lembrança</h3><p>Carta, foto, a primeira roupinha. Quando alguém diz “essa é do fundo do baú”, está falando de coisa antiga que ainda dá alegria.</p></div>
 </section>
 
-<div id="app" hidden>
-  <header><div class="barra">
-    <button class="marca" id="inicio"><span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>Nosso Baú</button>
-    <div class="busca"><input type="search" id="busca" placeholder="Buscar por nome" aria-label="Buscar por nome"></div>
-    <button class="icone" id="conta" aria-label="Sua conta" aria-haspopup="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></button>
-  </div></header>
-  <main>
-    <nav class="trilha" id="trilha" aria-label="Caminho das pastas"></nav>
-    <div class="cabeca"><h1 id="titulo"></h1>
-      <div class="acoes" id="acoes">
-        <button class="icone" id="modo"></button>
-        <button class="btn" id="novaPasta">Nova pasta</button>
-        <button class="btn forte" id="enviar">Enviar arquivos</button>
-        <input type="file" id="arquivo" multiple accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" hidden>
-      </div></div>
-    <h2 class="sec">Pastas</h2><div id="pastas"></div>
-    <h2 class="sec">Arquivos</h2><div id="arquivos" class="grade" aria-live="polite"></div>
-    <div id="estado"></div>
-    <div class="mais"><button class="btn" id="mais" hidden>Mostrar mais</button></div>
-  </main>
-</div>
+<section class="jogo"><div class="larg">
+  <h2>É baú ou não é?</h2>
+  <p class="pergunta titulo" id="pergunta"></p>
+  <div class="resp" id="resp"><button data-r="1">É baú</button><button data-r="0">Não é baú</button></div>
+  <p id="veredito" role="status">Seis perguntas. Nenhum prêmio.</p>
+</div></section>
 
-<div id="menu" popover></div>
-<dialog id="janela"><form method="dialog" id="fJanela"></form></dialog>
-<dialog id="visor" aria-label="Visualização"><div class="topo"><div class="nome" id="vNome"></div><button class="btn" id="vBaixar">Baixar</button><button class="icone" id="vFechar" aria-label="Fechar"><svg width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="palco"></div></dialog>
-<section id="fila" aria-label="Envios" hidden><div class="t"><span id="filaT" role="status"></span><button class="icone" id="filaX" aria-label="Fechar envios"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><ul id="filaL"></ul></section>
-<div id="aviso" role="status" popover="manual"></div>
-<div id="solte" hidden>Solte para enviar</div>
-<script src="config.js"></script><script src="lib.js"></script><script src="app.js"></script>
+<footer>Uma página de brincadeira sobre um assunto muito sério: caixas com tampa.</footer>
+<script>
+const $ = i => document.getElementById(i), bau = $("bau"), coisas = [...document.querySelectorAll(".coisa")];
+const falas = ["Uma meia sem par. A outra está em outro baú.", "Uma bola. Alguém procurou por ela o verão inteiro.", "Uma foto de férias. Ninguém lembra quem tirou.", "Um urso. Ele estava esperando você.", "Uma carta que valeu a pena guardar.", "A chave do baú. Dentro do baú. Parabéns a todos."];
+let n = -1;
+bau.onclick = () => {
+  const abrir = !bau.classList.contains("aberto");
+  if (abrir) { n = (n + 1) % coisas.length; coisas.forEach((c, i) => c.classList.toggle("vez", i === n)); }
+  bau.classList.toggle("aberto", abrir);
+  bau.setAttribute("aria-label", abrir ? "Fechar o baú" : "Abrir o baú");
+  $("fala").textContent = abrir ? falas[n] : "Fechado. Abra de novo, que tem mais coisa.";
+};
+const jogo = [["Caixa de sapato", 0, "Tem tampa, mas não tem dobradiça. É um baú em início de carreira."], ["Arca do tesouro", 1, "É o baú mais famoso de todos. E o mais difícil de achar."], ["Geladeira", 0, "Abre pela frente. Baú abre por cima."], ["Caixa da moto de entrega", 1, "Chama baú, e com razão: guarda, carrega e chega quente."], ["Gaveta da bagunça", 0, "Tem alma de baú, mas é gaveta."], ["Puff que abre e guarda coisa", 1, "É um baú disfarçado de assento. Muito esperto."]];
+let q = 0, pontos = 0, espera = false;
+const mostrar = () => { $("pergunta").textContent = jogo[q][0]; };
+$("resp").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (espera) {
+    espera = false;
+    if (q === jogo.length) { q = pontos = 0; }
+    $("resp").replaceChildren(...botoes); $("veredito").textContent = "Pergunta " + (q + 1) + " de " + jogo.length + "."; mostrar(); botoes[0].focus(); return;
+  }
+  const certo = +b.dataset.r === jogo[q][1]; pontos += certo; const msg = (certo ? "Acertou! " : "Errou! ") + jogo[q][2]; q++; espera = true;
+  const fim = q === jogo.length, p = Object.assign(document.createElement("button"), { textContent: fim ? "Jogar de novo" : "Próxima" });
+  $("veredito").textContent = msg + (fim ? " Você fez " + pontos + " de " + jogo.length + "." : ""); $("resp").replaceChildren(p); p.focus();
+};
+const botoes = [...$("resp").children]; mostrar();
+</script>
 </body>
 </html>
