@@ -206,7 +206,7 @@ function abrirMenu(b, itens) {
   m.style.top = Math.max(8, c.bottom + h + 8 > innerHeight ? c.top - h - 4 : c.bottom + 4) + "px";
 }
 window.addEventListener("scroll", () => { try { $("menu").hidePopover(); } catch {} }, { passive: true });
-$("conta").onclick = () => abrirMenu($("conta"), [["Trocar senha", () => { definindoSenha = true; msgEntrada(); mostrarEntrada("senha"); }], ["Sair", sair]]);
+$("conta").onclick = () => abrirMenu($("conta"), [["Trocar senha", () => { definindoSenha = true; msgEntrada(); mostrarEntrada("senha"); }], ["Sair", sair]].concat(podeInstalar() ? [["Instalar aplicativo", instalar]] : []).reverse().sort((a, b) => (a[0] === "Sair") - (b[0] === "Sair")));
 
 // Abre a janela, roda a ação e só fecha se der certo
 function janela(titulo, corpo, rotulo, acao, perigo) {
@@ -272,10 +272,62 @@ async function ver(a) {
 $("vFechar").onclick = () => $("visor").close();
 $("visor").onclose = () => { $("visor").marca = null; $("palco").replaceChildren(); };
 async function baixar(a) {
+  if (ehIOS && comoApp()) return baixarNoIphone(a);
   const { data: d, error } = await sb.storage.from(BALDE).createSignedUrl(a.caminho, 300, { download: a.nome });
   if (error) return $("visor").open ? $("palco").replaceChildren(explicar(error)) : avisar(explicar(error));
   const l = el("a", { href: d.signedUrl, download: a.nome }); document.body.append(l); l.click(); l.remove();
 }
+
+// No iPhone, o aplicativo instalado salva pelo menu de compartilhar (Fotos ou Arquivos)
+function baixarNoIphone(a) {
+  let arq;
+  const txt = el("p", { textContent: "Preparando… 0%" });
+  if ($("visor").open) $("visor").close();
+  janela("Baixar “" + a.nome + "”", txt, "Salvar no iPhone", async () => {
+    try { await navigator.share({ files: [arq] }); } catch (e) { if (e.name !== "AbortError") throw e; }
+  });
+  const b = $("fJanela").querySelector(".forte"); b.disabled = true;
+  const parar = new AbortController(); $("janela").addEventListener("close", () => parar.abort(), { once: true });
+  (async () => {
+    const { data: d, error } = await sb.storage.from(BALDE).createSignedUrl(a.caminho, 3600);
+    if (error) throw error;
+    const r = await fetch(d.signedUrl, { signal: parar.signal }); if (!r.ok) throw {};
+    const partes = [], l = r.body.getReader(); let n = 0;
+    for (let x; !(x = await l.read()).done;) { partes.push(x.value); n += x.value.length; txt.textContent = "Preparando… " + Math.min(99, Math.floor(n / a.tamanho * 100)) + "%"; }
+    arq = new File(partes, a.nome, { type: a.tipo });
+    txt.textContent = "Pronto. Toque em salvar e escolha Fotos ou Arquivos."; b.disabled = false;
+  })().catch(e => { if (!parar.signal.aborted) txt.textContent = explicar(e); });
+}
+
+/* ---------- aplicativo ---------- */
+const comoApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ehIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const ehCelular = ehIOS || /Android/.test(navigator.userAgent);
+let pedido = null;
+const podeInstalar = () => !comoApp() && (pedido || ehCelular);
+function convidar() {
+  let nao = false; try { nao = localStorage.getItem("semConvite") === "1"; } catch {}
+  $("convite").hidden = nao || !ehCelular || comoApp();
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; convidar(); });
+addEventListener("appinstalled", () => { pedido = null; $("convite").hidden = true; });
+async function instalar() {
+  if (pedido) { const p = pedido; pedido = null; p.prompt(); await p.userChoice; return; }
+  const passos = ehIOS
+    ? ["Toque no botão de compartilhar do navegador (o quadrado com a seta para cima).", "Role e toque em “Adicionar à Tela de Início”.", "Toque em “Adicionar”."]
+    : ["Toque no menu de três pontos do navegador.", "Toque em “Instalar aplicativo” ou “Adicionar à tela inicial”.", "Confirme."];
+  janela("Instalar no celular", el("ol", { className: "passos" }, ...passos.map(t => el("li", { textContent: t }))), "Entendi", async () => {});
+}
+$("instalar").onclick = instalar;
+$("dispensar").onclick = () => { $("convite").hidden = true; try { localStorage.setItem("semConvite", "1"); } catch {} };
+convidar();
+// Ao voltar para o aplicativo, mostra o que a família enviou nesse meio-tempo
+let saiu = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) saiu = Date.now();
+  else if (saiu && Date.now() - saiu > 60000 && usuario && !$("app").hidden && !enviando && !document.querySelector("dialog[open]")) carregar();
+});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* ---------- envio ---------- */
 const fila = []; let enviando = 0;
