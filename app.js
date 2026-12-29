@@ -303,14 +303,15 @@ function baixarNoIphone(a) {
 const comoApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const ehIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const ehCelular = ehIOS || /Android/.test(navigator.userAgent);
-let pedido = null;
+let pedido = null, instalado = false;
 const podeInstalar = () => !comoApp() && (pedido || ehCelular);
 function convidar() {
+  if (!$("convite")) return; // página antiga ainda guardada no navegador
   let nao = false; try { nao = localStorage.getItem("semConvite") === "1"; } catch {}
-  $("convite").hidden = nao || !ehCelular || comoApp();
+  $("convite").hidden = nao || !ehCelular || comoApp() || instalado;
 }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; convidar(); });
-addEventListener("appinstalled", () => { pedido = null; $("convite").hidden = true; });
+addEventListener("appinstalled", () => { pedido = null; instalado = true; convidar(); });
 async function instalar() {
   if (pedido) { const p = pedido; pedido = null; p.prompt(); await p.userChoice; return; }
   const passos = ehIOS
@@ -318,8 +319,8 @@ async function instalar() {
     : ["Toque no menu de três pontos do navegador.", "Toque em “Instalar aplicativo” ou “Adicionar à tela inicial”.", "Confirme."];
   janela("Instalar no celular", el("ol", { className: "passos" }, ...passos.map(t => el("li", { textContent: t }))), "Entendi", async () => {});
 }
-$("instalar").onclick = instalar;
-$("dispensar").onclick = () => { $("convite").hidden = true; try { localStorage.setItem("semConvite", "1"); } catch {} };
+if ($("instalar")) $("instalar").onclick = instalar;
+if ($("dispensar")) $("dispensar").onclick = () => { $("convite").hidden = true; try { localStorage.setItem("semConvite", "1"); } catch {} };
 convidar();
 // Ao voltar para o aplicativo, mostra o que a família enviou nesse meio-tempo
 let saiu = 0;
