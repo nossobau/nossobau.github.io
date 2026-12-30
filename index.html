@@ -134,7 +134,60 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
  .barra{flex-wrap:wrap;gap:0 8px;padding:6px 16px 12px}.busca{order:3;flex-basis:100%;max-width:none}#conta{margin-left:auto;margin-right:-10px}
  main{padding:16px 16px 160px}.cabeca h1{flex-basis:100%}.acoes{width:100%}.acoes .forte{flex:1}
  .pasta .abrir{padding:14px}.grade .pe{padding-left:12px}.grade .meta{font-size:12px;letter-spacing:-.01em}
- #fila{right:16px;bottom:16px}
+ #fila{right:16px;bottom:76px}
+}
+.abas{display:flex;gap:4px;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:3px}
+.abas a{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:9px;color:var(--suave);text-decoration:none;font-weight:600;font-size:14px}
+.abas a svg{width:16px;height:16px}.abas a:hover{color:var(--texto)}
+.abas a[aria-current]{background:var(--alto);color:var(--texto)}.abas a[aria-current] svg,.icone.verde{color:var(--verde)}
+/* notas */
+#notas{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}#notas:not(:empty){margin-bottom:30px}
+.nCartao{text-align:left;background:var(--papel);border:1px solid var(--linha);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:112px}
+.nCartao:hover{border-color:var(--linha2);background:#191D24}
+.nTit{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.nPino{color:var(--verde);display:inline-block;margin-right:6px;vertical-align:-1px}
+.nTrecho{color:var(--suave);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nCartao .quando{justify-self:auto;margin-top:auto}
+#app.emNotas{display:flex;flex-direction:column;height:100dvh}
+#visaoNotas{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);width:100%;max-width:1180px;margin:auto}
+#visaoNotas aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--linha);padding:14px 0 0}
+.nTopo{display:flex;gap:6px;padding:0 10px 0 14px}.nTopo select{font-weight:600}
+.nLink{padding:0 14px;text-align:left;font-size:14px}#nErro{padding:10px 14px 0;margin:0}
+#nLista{flex:1;overflow:auto;padding:14px 10px 30px 14px;overscroll-behavior:contain}
+#nLista .sec{margin:16px 10px 6px}#nLista .sec:first-child{margin-top:2px}
+.nItem{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px}
+.nItem>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nItem:hover{background:var(--papel)}.nItem[aria-current]{background:#1B3A2A}
+.nPrev{color:var(--suave);font-size:14px}.nPrev time{color:var(--texto);margin-right:4px}.nOnde{color:var(--suave);font-size:12px;margin-top:2px}
+.nItem[aria-current] .nPrev,.nItem[aria-current] .nOnde{color:#B4C9BD}
+.nNada{color:var(--suave);padding:10px}
+.nFolha{min-width:0;min-height:0;display:flex;flex-direction:column}
+#nEscolha{margin:auto;text-align:center;padding:24px}#nEscolha h2{font-size:18px}#nEscolha p{color:var(--suave);margin:6px 0 18px}
+#nPapel{flex:1;min-height:0;display:flex;flex-direction:column}
+.nCab{display:flex;align-items:center;gap:8px;padding:8px 14px 0}.nCab #nStatus{flex:1;padding-left:8px}#nVoltar{display:none}
+#nBarra{display:flex;gap:2px;padding:4px 14px 8px;border-bottom:1px solid var(--linha);overflow-x:auto;scrollbar-width:none}
+#nBarra button{flex:none;min-width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--suave);font-size:16px}
+#nBarra button:hover{background:var(--alto);color:var(--texto)}#nBarra button[aria-pressed=true]{background:var(--alto);color:var(--verde)}
+#nApagada{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 22px;border-bottom:1px solid var(--linha)}#nApagada span{flex:1;color:var(--suave)}
+#nRola{flex:1;overflow:auto;padding:16px 28px 40px;display:flex;flex-direction:column;overscroll-behavior:contain}
+#nQuando{text-align:center;margin:0 0 16px}
+.editor{flex:1;outline:none;font-size:17px;line-height:1.55;overflow-wrap:anywhere;position:relative;max-width:720px;width:100%;margin:0 auto;caret-color:var(--verde)}
+.editor>:first-child:is(div,h2){font-size:26px;font-weight:700;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+.editor.vazia::before{content:"Título da nota";position:absolute;color:#6B7482;font-size:26px;font-weight:700;line-height:1.25;pointer-events:none}
+.editor h2{font-size:20px;margin:16px 0 4px}
+.editor ul,.editor ol{margin:6px 0;padding-left:26px}.editor li{padding:2px 0}
+.editor ul[data-lista]{list-style:none;padding-left:0}.editor ul[data-lista]>li{position:relative;padding-left:34px;min-height:30px}
+.editor ul[data-lista]>li::before{content:"";position:absolute;left:2px;top:4px;width:22px;height:22px;border:2px solid #6B7482;border-radius:50%;cursor:pointer}
+.editor ul[data-lista]>li[data-ok]{color:var(--suave)}
+.editor ul[data-lista]>li[data-ok]::before{border-color:var(--verde);background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2306210F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center/18px no-repeat}
+@media(max-width:760px){#notas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#visaoNotas{grid-template-columns:240px minmax(0,1fr)}}
+@media(max-width:640px){
+ .acoes .btn{flex:1}.acoes .forte{flex-basis:100%}
+ .abas{position:fixed;left:0;right:0;bottom:0;z-index:6;border-width:1px 0 0;border-radius:0;background:var(--fundo);padding:4px 16px calc(4px + env(safe-area-inset-bottom))}
+ .abas a{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:12px;min-height:50px}.abas a svg{width:22px;height:22px}.abas a[aria-current]{background:none}
+ #visaoNotas{grid-template-columns:minmax(0,1fr);padding-bottom:calc(59px + env(safe-area-inset-bottom))}#visaoNotas aside{border:0}.nFolha{display:none}
+ .editando #visaoNotas{padding:env(safe-area-inset-top) 0 0}.editando header,.editando aside{display:none!important}.editando .nFolha{display:flex}#nVoltar{display:grid}
+ .nCab{padding:4px 6px 0}.nCab #nStatus{text-align:center;padding:0}#nBarra{padding:2px 6px 6px}#nRola{padding:14px 20px 40px}
 }
 .zona{display:none}
 @media(hover:hover) and (pointer:fine){.zona:not([hidden]){width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:1.5px dashed var(--linha2);border-radius:var(--r);padding:14px 18px;margin-bottom:28px;color:inherit}.zona:not([hidden])~#estado .vazio.nova{border:0;padding:32px 20px}.zona:not([hidden])~#estado .vazio.nova .btn{display:none}}
@@ -178,25 +231,48 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
 <div id="app" hidden>
   <header><div class="barra">
     <button class="marca" id="inicio"><span class="selo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>Nosso Baú</button>
+    <nav class="abas" id="abas" aria-label="Seções"><a href="#" id="abaArq"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>Arquivos</a><a href="#n=todas" id="abaNotas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18.4 3.6a2 2 0 0 1 2.8 2.8L13 14.6 9.5 15.5l.9-3.5z"/></svg>Notas</a></nav>
     <div class="busca"><input type="search" id="busca" placeholder="Buscar por nome" aria-label="Buscar por nome"></div>
     <button class="icone" id="conta" aria-label="Sua conta" aria-haspopup="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></button>
   </div></header>
-  <main>
+  <main id="visaoArquivos">
     <div id="convite" hidden><p>Use o Nosso Baú como aplicativo no celular</p><button class="btn" id="instalar">Instalar</button><button class="icone" id="dispensar" aria-label="Dispensar"><svg width="18" height="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button></div>
     <nav class="trilha" id="trilha" aria-label="Caminho das pastas"></nav>
     <div class="cabeca"><h1 id="titulo"></h1>
       <div class="acoes" id="acoes">
         <button class="icone" id="modo"></button>
         <button class="btn" id="novaPasta">Nova pasta</button>
+        <button class="btn" id="novaNota">Nova nota</button>
         <button class="btn forte" id="enviar">Enviar arquivos</button>
         <input type="file" id="arquivo" multiple accept=".png,.jpg,.jpeg,.mp4,.pdf,image/png,image/jpeg,video/mp4,application/pdf" hidden>
       </div></div>
     <button class="zona" id="zona"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span><b>Arraste, cole ou clique para enviar</b><span class="meta">Vários de uma vez: PNG, JPEG, MP4 e PDF</span></span><kbd id="tecla">Ctrl+V</kbd></button>
     <h2 class="sec">Pastas</h2><div id="pastas"></div>
+    <h2 class="sec">Notas</h2><div id="notas"></div>
     <h2 class="sec">Arquivos</h2><div id="arquivos" class="grade" aria-live="polite"></div>
     <div id="estado"></div>
     <div class="mais"><button class="btn" id="mais" hidden>Mostrar mais</button></div>
   </main>
+  <div id="visaoNotas" hidden>
+    <aside>
+      <div class="nTopo"><select id="nFiltro" aria-label="Mostrar notas de"></select><button class="icone verde" id="nNova" aria-label="Nova nota" title="Nova nota"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18.4 3.6a2 2 0 0 1 2.8 2.8L13 14.6 9.5 15.5l.9-3.5z"/></svg></button></div>
+      <button class="link nLink" id="nPasta" hidden>Ver arquivos desta pasta</button>
+      <p class="erro" id="nErro" role="alert" hidden></p>
+      <div id="nLista"></div>
+    </aside>
+    <section class="nFolha" aria-label="Nota">
+      <div id="nEscolha"><h2>Nenhuma nota aberta</h2><p>Escolha uma nota na lista ou escreva uma nova.</p><button class="btn forte" id="nNova2">Nova nota</button></div>
+      <div id="nPapel" hidden>
+        <div class="nCab"><button class="icone" id="nVoltar" aria-label="Voltar"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-7 7 7 7"/></svg></button><span id="nStatus" class="meta" role="status"></span><button class="icone" id="nMais" aria-label="Opções da nota"><svg width="22" height="22" fill="currentColor"><circle cx="4.5" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="17.5" cy="11" r="2"/></svg></button></div>
+        <div id="nBarra" role="toolbar" aria-label="Formatação">
+          <button data-c="titulo" aria-label="Título" title="Título"><b>Aa</b></button><button data-c="bold" aria-label="Negrito" title="Negrito (Ctrl+B)"><b>B</b></button><button data-c="italic" aria-label="Itálico" title="Itálico (Ctrl+I)"><i>I</i></button><button data-c="underline" aria-label="Sublinhado" title="Sublinhado (Ctrl+U)"><u>U</u></button><button data-c="strikeThrough" aria-label="Riscado" title="Riscado"><s>S</s></button>
+          <button data-c="check" aria-label="Lista de tarefas" title="Lista de tarefas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h9M12 18h9M2.5 18l2 2 4-4.500"/></svg></button><button data-c="insertUnorderedList" aria-label="Lista com marcadores" title="Lista com marcadores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button data-c="insertOrderedList" aria-label="Lista numerada" title="Lista numerada"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 4v5M3 15h2.5l-2.5 4h3"/></svg></button>
+        </div>
+        <div id="nApagada" hidden><span>Esta nota está em Apagadas.</span><button class="btn" id="nRestaurar">Restaurar</button><button class="btn perigo" id="nExcluir">Excluir de vez</button></div>
+        <div id="nRola"><p id="nQuando" class="meta"></p><div id="editor" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto da nota" spellcheck="true"></div></div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <div id="menu" popover></div>
@@ -205,6 +281,6 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
 <section id="fila" aria-label="Envios" hidden><div class="t"><span id="filaT" role="status"></span><button class="icone" id="filaX" aria-label="Fechar envios"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><ul id="filaL"></ul></section>
 <div id="aviso" role="status" popover="manual"></div>
 <div id="solte" hidden>Solte para enviar</div>
-<script src="config.js?v=4"></script><script src="lib.js?v=4"></script><script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script><script src="lib.js?v=5"></script><script src="app.js?v=5"></script><script src="notas.js?v=5"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ const cfg = window.CONFIG || {};
 const linkDeSenha = /type=(recovery|invite)/.test(location.hash);
 const linkVencido = /error_code=|error=/.test(location.hash);
 
-let sb, admin = false, usuario = null, pastaAtual = null, trilha = [], termo = "", pagina = 0, rodada = 0, definindoSenha = linkDeSenha;
+let sb, admin = false, usuario = null, pastaAtual = null, trilha = [], termo = "", pagina = 0, rodada = 0, definindoSenha = linkDeSenha, emNotas = false;
 let modo = "grade";
 try { modo = localStorage.getItem("modo") || "grade"; } catch {}
 
@@ -65,7 +65,7 @@ $("fSenha").onsubmit = async e => {
   if (error) return msgEntrada(error.code === "same_password" ? "Escolha uma senha diferente da atual." : error.code === "weak_password" ? "Senha fraca. Use mais caracteres, com letras e números." : explicar(error));
   $("nova").value = ""; definindoSenha = false; await abrirApp(); avisar("Senha salva.");
 };
-async function sair() { await sb.auth.signOut({ scope: "local" }); location.replace(location.pathname); }
+async function sair() { if (emNotas) await Notas.salvar(); await sb.auth.signOut({ scope: "local" }); location.replace(location.pathname); }
 $("sairBloq").onclick = sair;
 
 async function abrirApp() {
@@ -84,10 +84,19 @@ async function abrirApp() {
 const irPara = id => { const h = id ? "#p=" + id : "#"; termo = ""; $("busca").value = ""; if (location.hash === h || (!id && !location.hash)) rota(); else location.hash = h; };
 function rota() {
   if (!usuario || $("app").hidden) return;
+  const n = $("visaoNotas") && location.hash.match(/^#n=(todas|soltas|apagadas|[0-9a-f-]{36})(?:\/([0-9a-f-]{36}))?$/);
+  if (emNotas && !n) Notas.fechar();
+  emNotas = !!n;
+  if ($("visaoNotas")) {
+    $("visaoNotas").hidden = !emNotas; $("visaoArquivos").hidden = emNotas; $("app").classList.toggle("emNotas", emNotas);
+    $("abaArq").toggleAttribute("aria-current", !emNotas); $("abaNotas").toggleAttribute("aria-current", emNotas);
+    $("busca").placeholder = emNotas ? "Buscar nas notas" : "Buscar por nome";
+  }
+  if (emNotas) { rodada++; return Notas.mostrar(n[1], n[2]); }
   pastaAtual = (location.hash.match(/^#p=([0-9a-f-]{36})$/) || [])[1] || null;
   carregar();
 }
-window.addEventListener("hashchange", () => { termo = ""; $("busca").value = ""; rota(); });
+window.addEventListener("hashchange", () => { if (!(emNotas && location.hash.startsWith("#n="))) { termo = ""; $("busca").value = ""; } rota(); });
 $("inicio").onclick = () => irPara(null);
 let espera;
 $("busca").oninput = () => { clearTimeout(espera); espera = setTimeout(() => { termo = $("busca").value.trim(); carregar(); }, 300); };
@@ -104,8 +113,9 @@ async function buscarTrilha(id) {
 const filtroNome = q => q.ilike("nome", "%" + termo.replace(/[\\%_]/g, "\\$&") + "%");
 
 async function carregar() {
+  if (emNotas) return Notas.depoisDaJanela();
   const r = ++rodada; pagina = 0;
-  $("pastas").replaceChildren(); $("estado").replaceChildren(); $("mais").hidden = true;
+  $("pastas").replaceChildren(); if ($("notas")) $("notas").replaceChildren(); $("estado").replaceChildren(); $("mais").hidden = true;
   $("arquivos").className = "grade"; $("arquivos").replaceChildren(...Array.from({ length: 3 }, () => el("div", { className: "osso" })));
   try {
     if (!termo) {
@@ -116,14 +126,17 @@ async function carregar() {
     }
     let q = sb.from("pastas").select("id,nome,pai_id,criado_em");
     q = termo ? filtroNome(q) : pastaAtual ? q.eq("pai_id", pastaAtual) : q.is("pai_id", null);
-    const [ps, as] = await Promise.all([q.order("nome").limit(500).then(certo), buscarArquivos()]);
+    let qn = sb.from("notas").select("id,titulo,previa,pasta_id,fixada,atualizado_em").is("apagada_em", null);
+    qn = termo ? qn.ilike("texto", "%" + termo.replace(/[\\%_]/g, "\\$&") + "%") : pastaAtual ? qn.eq("pasta_id", pastaAtual) : qn.is("pasta_id", null);
+    const [ps, as, ns] = await Promise.all([q.order("nome").limit(500).then(certo), buscarArquivos(), $("notas") ? qn.order("fixada", { ascending: false }).order("atualizado_em", { ascending: false }).limit(200).then(certo) : []]);
     if (r !== rodada) return;
     cabecalho();
     ps.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR", { numeric: true }));
     $("pastas").replaceChildren(...ps.map(cartaoPasta));
     $("arquivos").className = modo; $("arquivos").replaceChildren();
+    if ($("notas")) $("notas").replaceChildren(...ns.map(Notas.cartao));
     pintarArquivos(as);
-    if (!ps.length && !as.length) vazio();
+    if (!ps.length && !as.length && !ns.length) vazio();
   } catch (e) {
     if (r !== rodada) return;
     cabecalho(); $("arquivos").replaceChildren();
@@ -151,7 +164,7 @@ function cabecalho() {
 function vazio() {
   $("estado").replaceChildren(termo
     ? el("div", { className: "vazio" }, el("h2", { textContent: "Nada com esse nome" }), el("p", { textContent: "Tente uma parte menor do nome." }))
-    : el("div", { className: "vazio nova" }, el("h2", { textContent: "Esta pasta está vazia" }), el("p", { textContent: "Envie fotos em PNG ou JPEG, vídeos em MP4 e documentos em PDF, ou crie uma pasta para organizar." }), el("button", { className: "btn forte", textContent: "Enviar arquivos", onclick: () => $("arquivo").click() })));
+    : el("div", { className: "vazio nova" }, el("h2", { textContent: "Esta pasta está vazia" }), el("p", { textContent: "Envie fotos em PNG ou JPEG, vídeos em MP4 e documentos em PDF, escreva uma nota ou crie uma pasta." }), el("button", { className: "btn forte", textContent: "Enviar arquivos", onclick: () => $("arquivo").click() })));
 }
 $("mais").onclick = async () => {
   const r = rodada, b = $("mais"); b.disabled = true; pagina++;
@@ -227,6 +240,7 @@ function campoNome(v, max) {
   const i = el("input", { type: "text", id: "cNome", value: v, maxLength: max, required: true, autocomplete: "off" });
   return [el("div", {}, el("label", { htmlFor: "cNome", textContent: "Nome" }), i), i];
 }
+if ($("novaNota")) $("novaNota").onclick = () => Notas.nova(pastaAtual);
 $("novaPasta").onclick = () => {
   const [c, i] = campoNome("", 120), pai = pastaAtual;
   janela("Nova pasta", c, "Criar pasta", async () => { if (!i.value.trim()) throw {}; certo(await sb.from("pastas").insert({ nome: i.value.trim(), pai_id: pai })); });
@@ -345,7 +359,7 @@ const nomeDaPasta = () => trilha.length ? "“" + trilha[trilha.length - 1].nome
 // Colar: arquivos copiados do computador ou uma imagem copiada da tela
 addEventListener("paste", e => {
   const fs = [...(e.clipboardData?.files || [])];
-  if (!fs.length || !usuario || $("app").hidden || document.querySelector("dialog[open]")) return;
+  if (emNotas || !fs.length || !usuario || $("app").hidden || document.querySelector("dialog[open]")) return;
   e.preventDefault();
   if (termo) return avisar("Saia da busca e abra a pasta onde quer colar.");
   const d = new Date(), h = d.toLocaleDateString("pt-BR").replace(/\//g, "-") + " " + d.toLocaleTimeString("pt-BR").replace(/:/g, "h").replace(/h(\d+)$/, "m$1s");
@@ -354,7 +368,7 @@ addEventListener("paste", e => {
 });
 $("arquivo").onchange = e => { receber([...e.target.files]); e.target.value = ""; };
 let camadas = 0; const temArquivo = e => [...(e.dataTransfer?.types || [])].includes("Files");
-const podeSoltar = () => !$("app").hidden && !termo && !document.querySelector("dialog[open]");
+const podeSoltar = () => !$("app").hidden && !termo && !emNotas && !document.querySelector("dialog[open]");
 addEventListener("dragenter", e => { if (temArquivo(e)) { camadas++; $("solte").textContent = "Solte para enviar em " + nomeDaPasta(); $("solte").hidden = !podeSoltar(); } });
 addEventListener("dragleave", e => { if (temArquivo(e) && --camadas <= 0) { camadas = 0; $("solte").hidden = true; } });
 addEventListener("dragover", e => { if (temArquivo(e)) e.preventDefault(); });
