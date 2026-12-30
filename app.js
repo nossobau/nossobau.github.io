@@ -40,6 +40,22 @@ const certo = r => { if (r.error) throw r.error; return r.data; };
 // Só considera feito se o banco devolver a linha alterada
 const feito = r => { const d = certo(r); if (!d.length) throw { message: "permission" }; return d; };
 
+/* ---------- claro e escuro ---------- */
+function pintarTema() {
+  const b = $("tema"), claro = document.documentElement.dataset.tema === "claro"; if (!b) return;
+  const t = claro ? "Mudar para o modo escuro" : "Mudar para o modo claro";
+  b.title = t; b.setAttribute("aria-label", t);
+  b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (claro ? '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>') + "</svg>";
+  document.querySelector("meta[name=theme-color]").content = claro ? "#F6F7F9" : "#0E1014";
+}
+if ($("tema")) $("tema").onclick = () => {
+  const r = document.documentElement, claro = r.dataset.tema !== "claro";
+  if (claro) r.dataset.tema = "claro"; else delete r.dataset.tema;
+  try { localStorage.setItem("tema", claro ? "claro" : "escuro"); } catch {}
+  pintarTema();
+};
+pintarTema();
+
 /* ---------- entrada ---------- */
 function msgEntrada(t, ok) { const m = $("msgEntrada"); m.hidden = !t; m.textContent = t || ""; m.className = ok ? "ok" : "erro"; }
 function mostrarEntrada(qual) {
