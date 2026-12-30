@@ -136,6 +136,13 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
  .pasta .abrir{padding:14px}.grade .pe{padding-left:12px}.grade .meta{font-size:12px;letter-spacing:-.01em}
  #fila{right:16px;bottom:16px}
 }
+.zona{display:none}
+@media(hover:hover) and (pointer:fine){.zona:not([hidden]){width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:1.5px dashed var(--linha2);border-radius:var(--r);padding:14px 18px;margin-bottom:28px;color:inherit}.zona:not([hidden])~#estado .vazio.nova{border:0;padding:32px 20px}.zona:not([hidden])~#estado .vazio.nova .btn{display:none}}
+.zona:hover{border-color:var(--verde);background:var(--papel)}
+.zona svg{color:var(--verde)}
+.zona>span{flex:1;min-width:0}.zona b{display:block;font-weight:600}.zona .meta{display:block}
+.zona kbd{font:600 12px "Public Sans",system-ui,sans-serif;color:var(--suave);background:var(--alto);border:1px solid var(--linha2);border-radius:6px;padding:4px 8px}
+#solte{padding:24px;text-align:center;overflow-wrap:anywhere}
 /* aplicativo */
 #visor .topo{padding-top:calc(10px + env(safe-area-inset-top))}
 #palco{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -184,6 +191,7 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
         <button class="btn forte" id="enviar">Enviar arquivos</button>
         <input type="file" id="arquivo" multiple accept=".png,.jpg,.jpeg,.mp4,.pdf,image/png,image/jpeg,video/mp4,application/pdf" hidden>
       </div></div>
+    <button class="zona" id="zona"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span><b>Arraste, cole ou clique para enviar</b><span class="meta">Vários de uma vez: PNG, JPEG, MP4 e PDF</span></span><kbd id="tecla">Ctrl+V</kbd></button>
     <h2 class="sec">Pastas</h2><div id="pastas"></div>
     <h2 class="sec">Arquivos</h2><div id="arquivos" class="grade" aria-live="polite"></div>
     <div id="estado"></div>
@@ -197,6 +205,6 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
 <section id="fila" aria-label="Envios" hidden><div class="t"><span id="filaT" role="status"></span><button class="icone" id="filaX" aria-label="Fechar envios"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><ul id="filaL"></ul></section>
 <div id="aviso" role="status" popover="manual"></div>
 <div id="solte" hidden>Solte para enviar</div>
-<script src="config.js?v=3"></script><script src="lib.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script><script src="lib.js?v=4"></script><script src="app.js?v=4"></script>
 </body>
 </html>

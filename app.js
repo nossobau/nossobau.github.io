@@ -139,6 +139,7 @@ async function buscarArquivos() {
 function cabecalho() {
   const t = $("trilha"); t.replaceChildren();
   $("acoes").querySelectorAll(".btn").forEach(b => b.hidden = !!termo);
+  if ($("zona")) $("zona").hidden = !!termo;
   if (termo) { t.hidden = false; $("titulo").textContent = "Resultados para “" + termo + "”"; t.append(el("button", { textContent: "Voltar para as pastas", onclick: () => irPara(pastaAtual) })); return; }
   $("titulo").textContent = trilha.length ? trilha[trilha.length - 1].nome : "Todos os arquivos";
   if (trilha.length) {
@@ -150,7 +151,7 @@ function cabecalho() {
 function vazio() {
   $("estado").replaceChildren(termo
     ? el("div", { className: "vazio" }, el("h2", { textContent: "Nada com esse nome" }), el("p", { textContent: "Tente uma parte menor do nome." }))
-    : el("div", { className: "vazio" }, el("h2", { textContent: "Esta pasta está vazia" }), el("p", { textContent: "Envie fotos em PNG ou JPEG, vídeos em MP4 e documentos em PDF, ou crie uma pasta para organizar." }), el("button", { className: "btn forte", textContent: "Enviar arquivos", onclick: () => $("arquivo").click() })));
+    : el("div", { className: "vazio nova" }, el("h2", { textContent: "Esta pasta está vazia" }), el("p", { textContent: "Envie fotos em PNG ou JPEG, vídeos em MP4 e documentos em PDF, ou crie uma pasta para organizar." }), el("button", { className: "btn forte", textContent: "Enviar arquivos", onclick: () => $("arquivo").click() })));
 }
 $("mais").onclick = async () => {
   const r = rodada, b = $("mais"); b.disabled = true; pagina++;
@@ -338,10 +339,23 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 /* ---------- envio ---------- */
 const fila = []; let enviando = 0;
 $("enviar").onclick = () => $("arquivo").click();
+if ($("zona")) $("zona").onclick = () => $("arquivo").click();
+if ($("tecla") && /Mac/.test(navigator.platform)) $("tecla").textContent = "⌘V";
+const nomeDaPasta = () => trilha.length ? "“" + trilha[trilha.length - 1].nome + "”" : "Todos os arquivos";
+// Colar: arquivos copiados do computador ou uma imagem copiada da tela
+addEventListener("paste", e => {
+  const fs = [...(e.clipboardData?.files || [])];
+  if (!fs.length || !usuario || $("app").hidden || document.querySelector("dialog[open]")) return;
+  e.preventDefault();
+  if (termo) return avisar("Saia da busca e abra a pasta onde quer colar.");
+  const d = new Date(), h = d.toLocaleDateString("pt-BR").replace(/\//g, "-") + " " + d.toLocaleTimeString("pt-BR").replace(/:/g, "h").replace(/h(\d+)$/, "m$1s");
+  // Imagem copiada da tela chega sempre como "image.png": ganha data e hora no nome
+  receber(fs.map((f, i) => /^image\.\w+$/.test(f.name) ? new File([f], "Colado " + h + (fs.length > 1 ? " " + (i + 1) : "") + f.name.slice(5), { type: f.type }) : f));
+});
 $("arquivo").onchange = e => { receber([...e.target.files]); e.target.value = ""; };
 let camadas = 0; const temArquivo = e => [...(e.dataTransfer?.types || [])].includes("Files");
 const podeSoltar = () => !$("app").hidden && !termo && !document.querySelector("dialog[open]");
-addEventListener("dragenter", e => { if (temArquivo(e)) { camadas++; $("solte").hidden = !podeSoltar(); } });
+addEventListener("dragenter", e => { if (temArquivo(e)) { camadas++; $("solte").textContent = "Solte para enviar em " + nomeDaPasta(); $("solte").hidden = !podeSoltar(); } });
 addEventListener("dragleave", e => { if (temArquivo(e) && --camadas <= 0) { camadas = 0; $("solte").hidden = true; } });
 addEventListener("dragover", e => { if (temArquivo(e)) e.preventDefault(); });
 addEventListener("drop", e => { if (!temArquivo(e)) return; e.preventDefault(); camadas = 0; $("solte").hidden = true; if (podeSoltar()) receber([...e.dataTransfer.files]); });
