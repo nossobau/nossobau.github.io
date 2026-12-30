@@ -112,6 +112,9 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
 #visor .topo{display:flex;align-items:center;gap:8px;padding:10px 14px}
 #visor .nome{flex:1}
 #palco{flex:1;min-height:0;display:grid;place-items:center;padding:0 8px 16px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.doc{display:grid;justify-items:center;gap:6px;color:var(--verde)}.doc b{font-size:13px;color:var(--texto)}.lista .doc svg{width:22px;height:22px}.lista .doc{gap:1px}.lista .doc b{font-size:11px}
+.abrePdf{display:grid;justify-items:center;gap:20px}.abrePdf svg{width:64px;height:64px}.abrePdf a{text-decoration:none}
+#palco iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff}
 #palco img,#palco video{max-width:100%;max-height:100%;min-height:0;object-fit:contain;grid-area:1/1}
 /* envios */
 #fila{position:fixed;right:20px;bottom:20px;width:min(370px,calc(100vw - 32px));background:var(--papel);border:1px solid var(--linha2);border-radius:14px;box-shadow:0 14px 40px #000a;z-index:20;overflow:hidden}
@@ -179,7 +182,7 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
         <button class="icone" id="modo"></button>
         <button class="btn" id="novaPasta">Nova pasta</button>
         <button class="btn forte" id="enviar">Enviar arquivos</button>
-        <input type="file" id="arquivo" multiple accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4" hidden>
+        <input type="file" id="arquivo" multiple accept=".png,.jpg,.jpeg,.mp4,.pdf,image/png,image/jpeg,video/mp4,application/pdf" hidden>
       </div></div>
     <h2 class="sec">Pastas</h2><div id="pastas"></div>
     <h2 class="sec">Arquivos</h2><div id="arquivos" class="grade" aria-live="polite"></div>
@@ -194,6 +197,6 @@ dialog p{margin:0 0 18px;overflow-wrap:anywhere}
 <section id="fila" aria-label="Envios" hidden><div class="t"><span id="filaT" role="status"></span><button class="icone" id="filaX" aria-label="Fechar envios"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><ul id="filaL"></ul></section>
 <div id="aviso" role="status" popover="manual"></div>
 <div id="solte" hidden>Solte para enviar</div>
-<script src="config.js?v=2"></script><script src="lib.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="config.js?v=3"></script><script src="lib.js?v=3"></script><script src="app.js?v=3"></script>
 </body>
 </html>

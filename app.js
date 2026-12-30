@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos.filter(f => f != null)); return e; };
 const BALDE = "familia", POR_PAGINA = 60;
-const TIPOS = { "image/png": ["png"], "image/jpeg": ["jpg", "jpeg"], "video/mp4": ["mp4"] };
+const TIPOS = { "image/png": ["png"], "image/jpeg": ["jpg", "jpeg"], "video/mp4": ["mp4"], "application/pdf": ["pdf"] };
 const cfg = window.CONFIG || {};
 const linkDeSenha = /type=(recovery|invite)/.test(location.hash);
 const linkVencido = /error_code=|error=/.test(location.hash);
@@ -150,7 +150,7 @@ function cabecalho() {
 function vazio() {
   $("estado").replaceChildren(termo
     ? el("div", { className: "vazio" }, el("h2", { textContent: "Nada com esse nome" }), el("p", { textContent: "Tente uma parte menor do nome." }))
-    : el("div", { className: "vazio" }, el("h2", { textContent: "Esta pasta está vazia" }), el("p", { textContent: "Envie fotos em PNG ou JPEG e vídeos em MP4, ou crie uma pasta para organizar." }), el("button", { className: "btn forte", textContent: "Enviar arquivos", onclick: () => $("arquivo").click() })));
+    : el("div", { className: "vazio" }, el("h2", { textContent: "Esta pasta está vazia" }), el("p", { textContent: "Envie fotos em PNG ou JPEG, vídeos em MP4 e documentos em PDF, ou crie uma pasta para organizar." }), el("button", { className: "btn forte", textContent: "Enviar arquivos", onclick: () => $("arquivo").click() })));
 }
 $("mais").onclick = async () => {
   const r = rodada, b = $("mais"); b.disabled = true; pagina++;
@@ -160,6 +160,7 @@ $("mais").onclick = async () => {
 
 /* ---------- cartões ---------- */
 const tresPontos = '<svg width="22" height="22" fill="currentColor"><circle cx="11" cy="4.5" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="11" cy="17.5" r="2"/></svg>';
+const ICONE_DOC = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>';
 const seta = '<svg width="11" height="12" fill="currentColor"><path d="M1 0l10 6-10 6z"/></svg>';
 function botaoMenu(nome, itens) {
   const b = el("button", { className: "icone", innerHTML: tresPontos }); b.setAttribute("aria-label", "Opções de " + nome);
@@ -171,8 +172,8 @@ function cartaoPasta(p) {
     admin ? botaoMenu(p.nome, [["Renomear", () => renomear("pastas", p)], ["Mover", () => mover("pastas", p)], ["Excluir", () => excluirPasta(p), true]]) : null);
 }
 function cartaoArquivo(a, mini) {
-  const video = a.tipo === "video/mp4";
-  const abrir = el("button", { className: "abrir", onclick: () => ver(a) }, a.miniatura ? "" : (video ? "Vídeo" : "Imagem"));
+  const video = a.tipo === "video/mp4", pdf = a.tipo === "application/pdf";
+  const abrir = el("button", { className: "abrir", onclick: () => ver(a) }, a.miniatura ? "" : pdf ? el("span", { className: "doc", innerHTML: ICONE_DOC + "<b>PDF</b>" }) : (video ? "Vídeo" : "Imagem"));
   abrir.setAttribute("aria-label", "Abrir " + a.nome);
   if (mini) abrir.append(el("img", { src: mini, alt: "", loading: "lazy", onerror() { this.remove(); } }));
   if (video) abrir.append(el("div", { className: "tag", innerHTML: seta + "<span>Vídeo</span>" }));
@@ -267,6 +268,10 @@ async function ver(a) {
   if (v.marca !== marca || !v.open) return;
   if (error) return p.replaceChildren(explicar(error));
   const falhou = () => p.replaceChildren("Não foi possível mostrar aqui. Baixe o arquivo para abrir no aparelho.");
+  if (a.tipo === "application/pdf") return p.replaceChildren(ehCelular
+    // No celular o navegador não mostra PDF dentro da página: abre no leitor do aparelho
+    ? el("div", { className: "abrePdf" }, el("span", { className: "doc", innerHTML: ICONE_DOC }), el("a", { className: "btn forte", href: d.signedUrl, target: "_blank", rel: "noopener", textContent: "Abrir PDF" }))
+    : el("iframe", { src: d.signedUrl, title: a.nome }));
   p.replaceChildren(a.tipo === "video/mp4" ? el("video", { src: d.signedUrl, controls: true, autoplay: true, playsInline: true, onerror: falhou }) : el("img", { src: d.signedUrl, alt: a.nome, onerror: falhou }));
 }
 $("vFechar").onclick = () => $("visor").close();
@@ -348,7 +353,7 @@ function receber(arqs) {
     const ext = f.name.split(".").pop().toLowerCase();
     const tipo = Object.keys(TIPOS).find(t => TIPOS[t].includes(ext) && (!f.type || f.type === t));
     const it = { f, tipo, destino, id: crypto.randomUUID(), st: "espera", pct: 0 };
-    if (!tipo) { it.st = "recusado"; it.erro = "Formato não aceito. Use PNG, JPEG ou MP4."; }
+    if (!tipo) { it.st = "recusado"; it.erro = "Formato não aceito. Use PNG, JPEG, MP4 ou PDF."; }
     else if (!f.size) { it.st = "recusado"; it.erro = "Este arquivo está vazio."; }
     else if (f.size > limite * 1048576) { it.st = "recusado"; it.erro = "Tem " + tamanho(f.size) + ". O máximo é " + limite + " MB."; }
     fila.push(it); criarLinha(it);
@@ -387,7 +392,7 @@ function girar() {
 function explicarEnvio(e) {
   const s = e?.originalResponse?.getStatus?.(), corpo = e?.originalResponse?.getBody?.() || e?.message || "";
   if (s === 413 || /exceeded|too large|maximum/i.test(corpo)) return "Maior que o limite do Supabase ou sem espaço no plano.";
-  if (s === 415 || /mime/i.test(corpo)) return "Formato não aceito. Use PNG, JPEG ou MP4.";
+  if (s === 415 || /mime/i.test(corpo)) return "Formato não aceito. Use PNG, JPEG, MP4 ou PDF.";
   if (e?.code === "23503") return "A pasta de destino foi excluída.";
   if (!s && e?.originalRequest) return "A conexão caiu. Tente de novo.";
   return explicar({ code: e?.code, message: corpo });
@@ -395,6 +400,7 @@ function explicarEnvio(e) {
 async function enviarUm(it) {
   const caminho = "originais/" + it.id + "." + TIPOS[it.tipo][0];
   if (!it.subiu) { await subir(it, caminho); it.subiu = true; }
+  if (it.mini === undefined && it.tipo === "application/pdf") it.mini = null;
   if (it.mini === undefined) {
     it.mini = null; const b = await miniatura(it).catch(() => null);
     if (b) { const c = "mini/" + it.id + ".jpg"; const { error } = await sb.storage.from(BALDE).upload(c, b, { contentType: "image/jpeg" }); if (!error) it.mini = c; }
